@@ -15,7 +15,7 @@
 - 이 계산은 함수 하나로 만들어 모든 모델·기준선이 같이 쓴다.
 
 ## 데이터 규칙
-- 원본: `data/raw/cs-training.csv` (Kaggle 규칙상 저장소에 올리지 않음, `src/download_data.py`로 받음)
+- 원본: `data/raw/cs-training.csv` (Kaggle 규칙상 저장소에 올리지 않음, Kaggle에서 받거나 직접 전달받아 넣음)
 - Kaggle의 `cs-test.csv`는 정답이 없으므로 쓰지 않는다. Test는 `cs-training.csv`에서 직접 떼어 낸다.
 - **`data/test.csv` 는 내가 '최종 판정'이라고 말하기 전까지 절대 읽지 않는다.** test.csv 를 읽는 코드는 저장소 전체에서 한 곳뿐이어야 한다.
 - 분할은 Train / Valid / Test, 정답 비율을 유지(stratify)한다. 비율은 2차시에 내가 정한다.
