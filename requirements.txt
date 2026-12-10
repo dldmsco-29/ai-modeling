@@ -1,0 +1,5 @@
+# 수업 환경 버전과 다르면 수업 버전으로 맞출 것
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+matplotlib==3.10.9
