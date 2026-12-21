@@ -85,7 +85,8 @@ for name, (model, memo) in MODELS.items():
 board = pd.DataFrame(rows).sort_values("valid_p5", ascending=False, kind="stable")
 board.to_csv(SCOREBOARD, index=False)
 pd.DataFrame(extra).sort_values("valid_p5", ascending=False, kind="stable").to_csv(RESULTS / "valid_metrics.csv", index=False)
-pd.DataFrame(scores, index=X_va.index).assign(y=y_va).to_csv(RESULTS / "valid_scores.csv")
+# 소수 10자리로 반올림: 병렬 계산 때문에 맨 끝 자리(1e-17)가 실행마다 달라지는 것을 없앤다(6차시 재현 확인에서 발견)
+pd.DataFrame(scores, index=X_va.index).round(10).assign(y=y_va).to_csv(RESULTS / "valid_scores.csv")
 print("\n순위표:\n", board.to_string(index=False))
 
 # 순위표 막대그래프
