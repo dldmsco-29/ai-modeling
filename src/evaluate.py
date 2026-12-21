@@ -12,14 +12,14 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 from common import (FIG, RANDOM_STATE, RESULTS, CreditCleaner, load_train_valid,
-                    precision_recall_at_k, top_k_mask)
+                    precision_recall_at_k)
+from evaluate_plots import draw_cm
 from plot_style import plt
 
 X_tr, y_tr, X_va, y_va = load_train_valid()
@@ -89,20 +89,6 @@ ax.set_title("[Valid] 예산을 늘리면 재현율↑ 정밀도↓"); ax.legend
 fig.tight_layout(); fig.savefig(FIG / "budget_curve.png"); plt.close(fig)
 thr = np.sort(s_va)[::-1][int(round(len(s_va) * 0.05)) - 1]
 print(f"상위 5% 경계 점수(임계값) ≈ {thr:.4f}")
-
-
-def draw_cm(y, scores, title, path):
-    cm = confusion_matrix(y, top_k_mask(scores).astype(int))
-    fig, ax = plt.subplots(figsize=(4.2, 3.6))
-    ax.imshow(cm, cmap="Blues")
-    lab = [["TN\n(정상→통과)", "FP\n(정상→재검토)"], ["FN\n(연체→놓침)", "TP\n(연체→잡음)"]]
-    for i in range(2):
-        for j in range(2):
-            ax.text(j, i, f"{lab[i][j]}\n{cm[i, j]:,}", ha="center", va="center",
-                    color="white" if cm[i, j] > cm.max() / 2 else "black", fontsize=9)
-    ax.set_xticks([0, 1], ["통과(95%)", "재검토(상위 5%)"]); ax.set_yticks([0, 1], ["실제 정상", "실제 연체"])
-    ax.set_title(title, fontsize=10); fig.tight_layout(); fig.savefig(path); plt.close(fig)
-    return cm
 
 
 cm = draw_cm(y_va, s_va, "[Valid] 랜덤 포레스트, 상위 5% 판정", FIG / "confusion_valid.png")

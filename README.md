@@ -14,6 +14,8 @@ python prepare.py             # 2차시: Train/Valid/Test 분할 → data/*.csv
 python eda.py                 # 2차시: 탐색 그래프 2개 + 누수 검사
 python compare_models.py      # 3차시: 기준선 2개 + 모델 4개 → scoreboard.csv
 python evaluate.py            # 4차시: 과적합·교차 검증·예산 곡선·중요도 (약 1분)
+python final_test.py          # 5차시: Test 최종 판정 (test.csv 를 읽는 유일한 파일)
+python verify.py              # 5차시: 숫자 3개 다른 방법으로 검증
 ```
 
 ## 데이터
