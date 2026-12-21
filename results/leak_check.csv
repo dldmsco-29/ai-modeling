@@ -1,0 +1,14 @@
+,single_col_auc
+RevolvingUtilizationOfUnsecuredLines,0.778
+late_sum,0.767
+NumberOfTime30-59DaysPastDueNotWorse,0.679
+NumberOfTimes90DaysLate,0.651
+age,0.632
+NumberOfTime60-89DaysPastDueNotWorse,0.616
+MonthlyIncome,0.571
+DebtRatio,0.555
+NumberOfOpenCreditLinesAndLoans,0.547
+NumberOfDependents,0.546
+NumberRealEstateLoansOrLines,0.538
+income_missing,0.517
+late_code,0.507
