@@ -1,0 +1,7 @@
+model,valid_p5,valid_r5,valid_f1,valid_auc
+random_forest,0.4807,0.3596,0.4114,0.8626
+logistic_regression,0.4693,0.3511,0.4017,0.852
+hist_gradient_boosting,0.468,0.3501,0.4006,0.8642
+decision_tree,0.456,0.3411,0.3903,0.8554
+baseline_human_rule,0.27,0.202,0.2311,0.7811
+baseline_random,0.0653,0.0489,0.0559,0.497

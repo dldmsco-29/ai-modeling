@@ -12,6 +12,7 @@ python src/check_data.py      # 1차시: 크기·열·정답 비율 확인
 cd src
 python prepare.py             # 2차시: Train/Valid/Test 분할 → data/*.csv
 python eda.py                 # 2차시: 탐색 그래프 2개 + 누수 검사
+python compare_models.py      # 3차시: 기준선 2개 + 모델 4개 → scoreboard.csv
 ```
 
 ## 데이터
