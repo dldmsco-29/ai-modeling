@@ -19,5 +19,7 @@
 | 4차시 | 최종 모델 선택 | — | 랜덤 포레스트 | 선택 이유 3줄은 직접 씀 (`docs/model_choice.md`) |
 | 5차시 (실행 전) | Test 최종 판정 1회 (`final_test.py`) | Valid(0.481)보다 1~2%p 낮은 0.46~0.48 | Test P@5% 0.489 (734/1,500), R@5% 0.366, AUC 0.864, 무작위 대비 7.3배 | 예상보다 조금 높음. Valid와 차이 0.9%p라 흔들림 범위로 봄. `grep`으로 test.csv 읽는 곳이 final_test.py 한 곳뿐인지 확인 |
 | 5차시 | AI 숫자 3개 다른 방법으로 검증 (`verify.py`) | 모두 일치할 것 | ① Train 연체율 6.68% ② RF Valid P@5% 0.4807 ③ 사람 규칙 0.2700 ④ Test 0.4893 모두 일치 | pandas·sklearn 없이 csv·sorted 로 다시 계산. 사람 규칙은 규칙을 처음부터 새로 짜서 확인 |
-| 5차시 | 혼동행렬 함수 중복 정리 | — | `evaluate_plots.py`로 분리 | AI가 처음엔 final_test.py에서 evaluate.py를 import 하려 함 → 4차시 실험 전체가 다시 도는 문제라 함수만 따로 빼게 함 |
+| 5차시 | 혼동행렬 함수 중복 정리 | — | `evaluate_plots.py`로 분리 | final_test.py가 evaluate.py를 불러오면 4차시 실험 전체가 다시 돌기 때문에 함수만 따로 빼게 함 |
 | 5차시 | 보고서 표·그림 정리, 문장 다듬기 | — | `docs/report_draft.md` | 문제 정의·해석·제안·회고는 직접 씀 |
+| 6차시 (실행 전) | 새로 복제한 저장소에서 README대로 처음부터 실행 | 모든 숫자가 같을 것 | `scoreboard.csv`와 results 8개 파일은 같음. `valid_scores.csv`만 소수 17째 자리가 다름 | 랜덤 포레스트를 병렬로 계산해서 더하는 순서가 바뀐 것. 지표에는 영향 없지만 파일을 소수 10자리로 반올림해 저장하게 고침 |
+| 6차시 | README 정리, 발표 대본 | — | README에 결과 표·재현 확인 방법·파일 지도 추가, `docs/presentation.md` | 발표에서 설명할 코드 줄 6개를 직접 설명해 봄 |
