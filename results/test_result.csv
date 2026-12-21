@@ -1,0 +1,2 @@
+model,n,k,tp,fp,fn,tn,test_p5,test_r5,test_auc,positive_rate,lift
+random_forest,30000,1500,734,766,1271,27229,0.4893,0.3661,0.8639,0.0668,7.32
