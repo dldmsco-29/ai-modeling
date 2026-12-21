@@ -1,0 +1,7 @@
+model,train_p5,valid_p5,valid_r5,memo
+random_forest,0.5562,0.4807,0.3596,"나무 300그루, 잎 최소 20명"
+logistic_regression,0.4751,0.4693,0.3511,표준화 후 로지스틱 회귀
+hist_gradient_boosting,0.5373,0.468,0.3501,sklearn 기본값
+decision_tree,0.4893,0.456,0.3411,max_depth=6
+baseline_human_rule,0.2769,0.27,0.202,"기준선2: DTI>0.5 & 연체합>=1 (Valid 조건 만족 4.65%, 남는 자리는 같은 순서로 채움)"
+baseline_random,0.0671,0.0653,0.0489,기준선1: 무작위 5%
