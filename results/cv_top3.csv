@@ -1,0 +1,4 @@
+model,cv_mean_p5,cv_std_p5,folds
+random_forest,0.482,0.0098,0.472 0.497 0.471 0.489 0.481
+hist_gradient_boosting,0.482,0.0098,0.470 0.497 0.481 0.489 0.473
+logistic_regression,0.4762,0.0141,0.461 0.481 0.467 0.501 0.471
